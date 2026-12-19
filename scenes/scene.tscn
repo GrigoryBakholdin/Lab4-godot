@@ -1,0 +1,133 @@
+[gd_scene format=3 uid="uid://cwieblvhhgyc3"]
+
+[ext_resource type="PackedScene" uid="uid://xm3tde032do5" path="res://scenes/player.tscn" id="1_1kc1q"]
+[ext_resource type="PackedScene" uid="uid://dcsq5meq6fplu" path="res://resources/apartment_baked/apartment__baked.glb" id="1_ulcgi"]
+[ext_resource type="PackedScene" uid="uid://bk2ogo5xb7kla" path="res://scenes/Door.tscn" id="3_4msxo"]
+[ext_resource type="PackedScene" uid="uid://btn350dcbvidj" path="res://scenes/book.tscn" id="4_5fb3c"]
+[ext_resource type="PackedScene" uid="uid://3py41yo5r2kj" path="res://scenes/Note.tscn" id="5_gjmho"]
+[ext_resource type="PackedScene" uid="uid://cy4rugnuhjg3v" path="res://scenes/chair.tscn" id="6_t7and"]
+[ext_resource type="PackedScene" path="res://scenes/Key.tscn" id="7_key"]
+[ext_resource type="PackedScene" path="res://scenes/Diary.tscn" id="8_diary"]
+
+[ext_resource type="PackedScene" path="res://scenes/GhostEnemy.tscn" id="9_ghost"]
+
+[node name="Node3D" type="Node3D" unique_id=743209400]
+
+[node name="CharacterBody3D" parent="." unique_id=4254125 instance=ExtResource("1_1kc1q")]
+
+[node name="Apartment" type="Node3D" parent="." unique_id=231299832]
+
+[node name="Sketchfab_Scene" parent="Apartment" unique_id=1365537174 instance=ExtResource("1_ulcgi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.708248, -0.116381526, -1.6258364)
+
+[node name="Sketchfab_Scene2" parent="Apartment" unique_id=991430406 instance=ExtResource("1_ulcgi")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 7.1960726, -0.14601803, 8.514925)
+
+[node name="Door" parent="Apartment" unique_id=1234180736 instance=ExtResource("3_4msxo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.467635, -0.1448721, 3.439405)
+
+[node name="CharacterBody3D" parent="Apartment/Door/DoorHinge/Door" parent_id_path=PackedInt32Array(1234180736, 1661622986) index="1" unique_id=1734129415]
+IsLocked = true
+RequiredKeyId = "door"
+
+[node name="Door2" parent="Apartment" unique_id=1925159137 instance=ExtResource("3_4msxo")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.620546, -0.13929346, 5.0956354)
+
+[node name="Door3" parent="Apartment" unique_id=1035501430 instance=ExtResource("3_4msxo")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1.0202302, 0, 1, 0, -4.371139e-08, 5.299616, -0.08362535, 1.8285012)
+
+[node name="Book" parent="." unique_id=566020520 instance=ExtResource("4_5fb3c")]
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 0.9687959, 0.022368, 2.3148932)
+Text = "Домовая книга. Квартира № 12 числится пустой с ноября. Ежемесячно вносят плату за двух жильцов."
+
+[node name="Book2" parent="." unique_id=440435558 instance=ExtResource("4_5fb3c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 8.3)
+Text = "Справочник часовщика. Если стрелки идут назад, проверьте, с какой стороны стекла вы стоите."
+
+[node name="Note1" parent="." unique_id=894538431 instance=ExtResource("5_gjmho")]
+transform = Transform3D(0.12927464, -0.99160886, 0, 0.99160886, 0.12927464, 0, 0, 0, 1, -3.4955704, 0.547591, 0.54721826)
+Text = "Я оставил ключ на полу у входа. За средней дверью начинается вторая квартира."
+
+[node name="Note2" parent="." unique_id=1071716809 instance=ExtResource("5_gjmho")]
+transform = Transform3D(-0.014198199, -0.99989927, 0, 0.99989927, -0.014198199, 0, 0, 0, 1, 12.352899, 0.546541, -1.8825989)
+Text = "У зеркала снова лежит моя записка. Я оставлял её в другой комнате."
+
+[node name="Chair" parent="." unique_id=628519751 instance=ExtResource("6_t7and")]
+transform = Transform3D(-0.21, 0, -1.8358783e-08, 0, 0.21, 0, 1.8358783e-08, 0, -0.21, -3.1285896, -0.439461, 2.626118)
+
+[node name="DoorKey" parent="." unique_id=129901073 instance=ExtResource("7_key")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.117382, -1.3)
+KeyId = "door"
+TooltipText = "Press E to pick up the door key"
+
+[node name="DiaryKey" parent="." unique_id=111925345 instance=ExtResource("7_key")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7, -0.146, 4.9)
+KeyId = "diary"
+TooltipText = "Press E to pick up the diary key"
+
+[node name="Diary" parent="." unique_id=1541100060 instance=ExtResource("8_diary")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.25, 0, 7)
+Text = "12 ноября. Снова услышал шаги за дверью. На этот раз я точно помню, что запер её изнутри."
+
+[node name="Book3" parent="." unique_id=1871413119 instance=ExtResource("4_5fb3c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 6.6)
+Text = "Из архива архитектора. На чертеже две одинаковые квартиры соединяет общая дверь. Приёмная комиссия обнаружила на её месте глухую стену."
+
+[node name="Note3" parent="." unique_id=853497847 instance=ExtResource("5_gjmho")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 3, -0.107012, -1.7)
+Text = "Вчера в коридоре погас свет. Пока я искал спички, кто-то пересчитал вслух все восемь листков."
+
+[node name="Note4" parent="." unique_id=572948040 instance=ExtResource("5_gjmho")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 5.65, -0.107012, 0.25)
+Text = "У двери две замочные скважины. В нижней я увидел собственный глаз."
+
+[node name="Note5" parent="." unique_id=122045061 instance=ExtResource("5_gjmho")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 6, -0.072, 8.6)
+Text = "За дверью всё наоборот. Даже часы идут влево."
+
+[node name="Note6" parent="." unique_id=293454881 instance=ExtResource("5_gjmho")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 10, -0.072, 5.6)
+Text = "Маленький ключ подходит к дневнику. Я нашёл его там, где в первой квартире лежал большой."
+
+[node name="Note7" parent="." unique_id=1190204509 instance=ExtResource("5_gjmho")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 14, -0.072, 8.5)
+Text = "Слышишь шаги? Остановись. Если они тоже остановятся, подожди ещё немного."
+
+[node name="Note8" parent="." unique_id=1016992154 instance=ExtResource("5_gjmho")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 15, -0.072, 4.7)
+Text = "Собери все восемь листков. На обороте проступит план настоящей квартиры."
+
+[node name="Chair2" parent="." unique_id=90031908 instance=ExtResource("6_t7and")]
+transform = Transform3D(0.21, 0, 0, 0, 0.21, 0, 0, 0, 0.21, -1.7436117, -0.439462, -1.5985103)
+
+[node name="Chair3" parent="." unique_id=2134507731 instance=ExtResource("6_t7and")]
+transform = Transform3D(0.21, 0, 0, 0, 0.21, 0, 0, 0, 0.21, 6.728413, -0.439462, -1.8824008)
+
+[node name="Chair4" parent="." unique_id=263144096 instance=ExtResource("6_t7and")]
+transform = Transform3D(0.21, 0, 0, 0, 0.21, 0, 0, 0, 0.21, 12.378019, -0.462, 4.2642636)
+
+[node name="Chair5" parent="." unique_id=2017652142 instance=ExtResource("6_t7and")]
+transform = Transform3D(-0.21, 0, 0, 0, 0.21, 0, 0, 0, -0.21, 14.65, -0.462, 8.410309)
+
+[node name="PatrolPoints" type="Node3D" parent="."]
+
+[node name="West" type="Marker3D" parent="PatrolPoints"]
+position = Vector3(-2, 0.78, 1)
+
+[node name="Hall" type="Marker3D" parent="PatrolPoints"]
+position = Vector3(6.4, 0.78, -1.2)
+
+[node name="North" type="Marker3D" parent="PatrolPoints"]
+position = Vector3(10, 0.78, -1.5)
+
+[node name="South" type="Marker3D" parent="PatrolPoints"]
+position = Vector3(6.5, 0.78, 8)
+
+[node name="East" type="Marker3D" parent="PatrolPoints"]
+position = Vector3(14, 0.78, 6)
+
+[node name="GhostEnemy" parent="." node_paths=PackedStringArray("PatrolPoints") instance=ExtResource("9_ghost")]
+position = Vector3(11, 0.78, 6)
+PatrolPoints = NodePath("../PatrolPoints")
+
+[editable path="Apartment/Door"]

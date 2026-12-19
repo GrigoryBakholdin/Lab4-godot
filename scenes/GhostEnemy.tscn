@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/GhostEnemy.cs" id="1_ghost"]
+[ext_resource type="Script" path="res://scripts/Components/MoveComponent.cs" id="2_move"]
+[ext_resource type="Script" path="res://scripts/Components/VisibilityComponent.cs" id="3_vision"]
+
+[sub_resource type="StandardMaterial3D" id="Material"]
+transparency = 1
+shading_mode = 0
+no_depth_test = true
+albedo_color = Color(0.65, 0.9, 1, 0.82)
+
+[sub_resource type="CapsuleMesh" id="Capsule"]
+material = SubResource("Material")
+radius = 0.32
+height = 1.65
+
+[sub_resource type="StandardMaterial3D" id="NoseMaterial"]
+transparency = 1
+shading_mode = 0
+no_depth_test = true
+albedo_color = Color(1, 0.48, 0.16, 1)
+
+[sub_resource type="CylinderMesh" id="NoseMesh"]
+material = SubResource("NoseMaterial")
+top_radius = 0.012
+bottom_radius = 0.085
+height = 0.24
+
+[sub_resource type="CapsuleShape3D" id="Body"]
+radius = 0.32
+height = 1.65
+
+[sub_resource type="SphereShape3D" id="Sight"]
+radius = 5.0
+
+[node name="GhostEnemy" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_ghost")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("Capsule")
+
+[node name="Nose" type="MeshInstance3D" parent="MeshInstance3D"]
+position = Vector3(0, 0.49, -0.41)
+rotation = Vector3(-1.5707963, 0, 0)
+cast_shadow = 0
+mesh = SubResource("NoseMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("Body")
+
+[node name="MoveComponent" type="Node" parent="."]
+script = ExtResource("2_move")
+
+[node name="VisibilityComponent" type="Area3D" parent="."]
+collision_layer = 0
+script = ExtResource("3_vision")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VisibilityComponent"]
+shape = SubResource("Sight")
+
+[node name="Contact" type="Area3D" parent="."]
+collision_layer = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Contact"]
+shape = SubResource("Body")
